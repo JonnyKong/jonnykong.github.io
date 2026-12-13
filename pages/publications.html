@@ -13,7 +13,18 @@ permalink: /publications
 </div>
 
 <section class="pub-section" data-pub-section>
-<h2>Conference Publications</h2>
+<h2>Preprints</h2>
+{% for p in site.publications reversed %}
+    {% if p.is_preprint == true %}
+        <div class="pub-entry" data-pub-topic="{{ p.topic | default: 'uncategorized' }}">
+        {{ p.content }}
+        </div>
+    {% endif %}
+{% endfor %}
+</section>
+
+<section class="pub-section" data-pub-section>
+<h2 style="padding-top: 30px">Conference Publications</h2>
 {% for p in site.publications reversed %}
     {% if p.is_conference == true %}
         <div class="pub-entry" data-pub-topic="{{ p.topic | default: 'uncategorized' }}">
@@ -26,7 +37,7 @@ permalink: /publications
 <section class="pub-section" data-pub-section>
 <h2 style="padding-top: 30px">Workshops</h2>
 {% for p in site.publications reversed %}
-    {% if p.is_conference == false %}
+    {% if p.is_conference == false and p.is_preprint != true %}
         <div class="pub-entry" data-pub-topic="{{ p.topic | default: 'uncategorized' }}">
         {{ p.content }}
         </div>
