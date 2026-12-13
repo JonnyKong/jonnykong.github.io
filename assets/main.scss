@@ -142,6 +142,10 @@ a:hover {
     color: #ffffff;
 }
 
+.pub-filter_button[data-home-filter="recent"] {
+    font-weight: 700;
+}
+
 .pub-filter_button[data-topic-filter="ml-systems"],
 .pub-filter_button[data-home-filter="ml-systems"] {
     background-color: #f4ece6;
